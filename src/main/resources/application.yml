@@ -1,0 +1,60 @@
+spring:
+  application:
+    name: review-service
+
+  datasource:
+    url: jdbc:postgresql://${DB_HOST}:${DB_PORT}/${DB_NAME}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 20000
+      idle-timeout: 300000
+      max-lifetime: 1200000
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${KC_ISSUER_URI}
+      client:
+        registration:
+          review-service:
+            provider: keycloak
+            client-id: ${KC_REVIEW_SERVICE_CLIENT_ID}
+            client-secret: ${KC_REVIEW_SERVICE_CLIENT_SECRET}
+            authorization-grant-type: client_credentials
+            scope: change-service-access
+        provider:
+          keycloak:
+            token-uri: ${KC_ISSUER_URI}/protocol/openid-connect/token
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS}
+    consumer:
+      group-id: review-service-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+
+server:
+  port: ${SERVER_PORT}
+
+security:
+  expected-audience: review-service
+
+change-service:
+  url: ${CHANGE_SERVICE_URL}
