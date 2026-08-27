@@ -4,6 +4,7 @@ import com.dxc.review_service.application.review.commands.*;
 import com.dxc.review_service.application.review.dtos.ReviewOutputDto;
 import com.dxc.review_service.application.review.handlers.*;
 import com.dxc.review_service.shared.security.CurrentUserProvider;
+import jakarta.annotation.security.RolesAllowed;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -23,11 +24,13 @@ public class ReviewController {
     private final CurrentUserProvider currentUserProvider;
 
     @GetMapping
+    @RolesAllowed("OUTSOURCING_MANAGER")
     public ResponseEntity<List<ReviewOutputDto>> getReviews() {
         return ResponseEntity.ok(getHandler.handle(currentUserProvider.getCurrentUserCompanyId()));
     }
 
     @PostMapping("/{id}/approve")
+    @RolesAllowed("OUTSOURCING_MANAGER")
     public ResponseEntity<Void> approve(@PathVariable UUID id, @RequestBody DecisionRequest request) {
         String userId = currentUserProvider.getCurrentUserId();
         String companyId = currentUserProvider.getCurrentUserCompanyId();
@@ -36,6 +39,7 @@ public class ReviewController {
     }
 
     @PostMapping("/{id}/reject")
+    @RolesAllowed("OUTSOURCING_MANAGER")
     public ResponseEntity<Void> reject(@PathVariable UUID id, @RequestBody DecisionRequest request) {
         String userId = currentUserProvider.getCurrentUserId();
         String companyId = currentUserProvider.getCurrentUserCompanyId();
@@ -44,6 +48,7 @@ public class ReviewController {
     }
 
     @PostMapping("/{id}/rework")
+    @RolesAllowed("OUTSOURCING_MANAGER")
     public ResponseEntity<Void> rework(@PathVariable UUID id, @RequestBody DecisionRequest request) {
         String userId = currentUserProvider.getCurrentUserId();
         String companyId = currentUserProvider.getCurrentUserCompanyId();

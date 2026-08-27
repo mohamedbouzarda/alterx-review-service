@@ -9,7 +9,7 @@ import java.util.UUID;
 @FeignClient(name = "change-service", url = "${change-service.url}")
 public interface ChangeServiceFeignClient {
 
-    @GetMapping("/api/v1/changes/ids")
+    @GetMapping("/changes/ids")
     PageResponse<UUID> getChangeIds(
             @RequestParam("changeClientCampusId") String campusId,
             @RequestParam("page") int page,
