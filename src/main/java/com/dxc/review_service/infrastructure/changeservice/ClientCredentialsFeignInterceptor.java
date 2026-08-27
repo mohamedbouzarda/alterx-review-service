@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class ClientCredentialsFeignInterceptor implements RequestInterceptor {
 
-    private static final String REGISTRATION_ID = "review-service";
+    private static final String REGISTRATION_ID = "change-service";
     private final OAuth2AuthorizedClientManager authorizedClientManager;
 
     public ClientCredentialsFeignInterceptor(OAuth2AuthorizedClientManager authorizedClientManager) {

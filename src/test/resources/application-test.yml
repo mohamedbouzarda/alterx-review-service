@@ -1,0 +1,48 @@
+server:
+  port: 0
+
+spring:
+  application:
+    name: review-service
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${KC_ISSUER_URI:http://localhost:8080/realms/alterx}
+      client:
+        registration:
+          change-service:
+            provider: keycloak
+            client-id: ${KC_REVIEW_SERVICE_CLIENT_ID:review-service}
+            client-secret: ${KC_REVIEW_SERVICE_CLIENT_SECRET:test-secret}
+            authorization-grant-type: client_credentials
+            scope: change-service-access
+        provider:
+          keycloak:
+            token-uri: ${KC_ISSUER_URI:http://localhost:8080/realms/alterx}/protocol/openid-connect/token
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    listener:
+      auto-startup: false
+
+security:
+  expected-audience: review-service
+
+change-service:
+  url: ${CHANGE_SERVICE_URL:http://localhost:8080}
+
+feign:
+  clients:
+    change-service:
+      url: ${CHANGE_SERVICE_URL:http://localhost:8080}

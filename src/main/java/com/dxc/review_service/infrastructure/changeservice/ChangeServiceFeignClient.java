@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.UUID;
 
-@FeignClient(name = "change-service", url = "${change-service.url}")
+@FeignClient(name = "change-service", url = "${feign.clients.change-service.url}")
 public interface ChangeServiceFeignClient {
 
     @GetMapping("/changes/ids")

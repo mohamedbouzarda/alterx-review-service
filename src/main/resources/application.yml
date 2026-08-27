@@ -35,7 +35,7 @@ spring:
           issuer-uri: ${KC_ISSUER_URI}
       client:
         registration:
-          review-service:
+          change-service:
             provider: keycloak
             client-id: ${KC_REVIEW_SERVICE_CLIENT_ID}
             client-secret: ${KC_REVIEW_SERVICE_CLIENT_SECRET}
@@ -68,9 +68,6 @@ server:
 
 security:
   expected-audience: review-service
-
-change-service:
-  url: ${CHANGE_SERVICE_URL}
 
 feign:
   clients:
